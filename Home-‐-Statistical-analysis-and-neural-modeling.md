@@ -23,29 +23,29 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 from tensorflow.keras.utils import to_categorical
 
-#  'df' is your DataFrame after loading the Excel file
+#'df' is your DataFrame after loading the Excel file
 #df = pd.read_table('wdbc.data', delimiter=',', header=None)  # Use '\s+' for spaces, and \t for tabular data
 
-#  Separate features and target
+#Separate features and target
 
 X = df.drop(columns=df.columns[[0, 18, 19, 20, 21]])
 y = df[df.columns[0]] 
 
 
-#  Encode the categorical target variable
+#Encode the categorical target variable
 label_encoder = LabelEncoder()
 y_encoded = label_encoder.fit_transform(y)
 y_categorical = to_categorical(y_encoded)
 
-#  Split data into training, validation, and test sets
+#Split data into training, validation, and test sets
 X_train, X_test, y_train, y_test = train_test_split(X, y_categorical, test_size=0.2, random_state=42)
 
-#  Standardize the features
+#Standardize the features
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-#  Define the neural network model
+#Define the neural network model
 model = Sequential([
     Dense(16, input_shape=(X_train_scaled.shape[1],), activation='relu'),
     Dense(128, activation='relu'),
@@ -56,12 +56,12 @@ model = Sequential([
     Dense(y_categorical.shape[1], activation='softmax')  # Output layer
 ])
 
-#  Compile the model
+#Compile the model
 model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
-#  Train the model
+#Train the model
 model.fit(X_train_scaled, y_train, validation_split=0.2, epochs=10, batch_size=21)
 
-#  Evaluate the model on the test set
+#Evaluate the model on the test set
 test_loss, test_acc = model.evaluate(X_test_scaled, y_test)
 print(f'Test Accuracy: {test_acc}')
 
@@ -72,7 +72,7 @@ print(f'Test Accuracy: {test_acc}')
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-#  Example: Histogram of BMI
+#Example: Histogram of BMI
 plt.figure(figsize=(8, 6))
 sns.histplot(df['BMI'], bins=60, kde=True)
 plt.title('Distribution of BMI')
@@ -82,19 +82,19 @@ plt.show()
 
 <img width="960" alt="Screenshot 2024-02-13 at 10 59 15 AM" src="https://github.com/mousavibehnam85/Using-Python-for-Investigation-of-Diabetes-Info/assets/154640858/a2db3e8c-7e16-4a76-9bbc-21203fcf8f39">
 
-#  Example: Calculate the probability of having high blood pressure (HighBP)
+#Example: Calculate the probability of having high blood pressure (HighBP)
 prob_high_bp = df['HighBP'].mean()
 print('Probability of having high blood pressure:', prob_high_bp)
 
-#  Example: Calculate conditional probabilities
-# Probability of having high cholesterol given high blood pressure
+#Example: Calculate conditional probabilities
+#Probability of having high cholesterol given high blood pressure
 prob_high_chol_given_high_bp = df[df['HighBP'] == 1]['HighChol'].mean()
 print('Conditional probability of high cholesterol given high blood pressure:', prob_high_chol_given_high_bp)
 
 
 <img width="958" alt="Screenshot 2024-02-13 at 10 59 54 AM" src="https://github.com/mousavibehnam85/Using-Python-for-Investigation-of-Diabetes-Info/assets/154640858/46ae7e8a-507c-480f-9cc2-718d9776be46">
 
-#  Example: Scatter plot of BMI vs. Age colored by diabetes status
+#Example: Scatter plot of BMI vs. Age colored by diabetes status
 plt.figure(figsize=(10, 8))
 sns.scatterplot(x='BMI', y='Age', hue='Diabetes_binary', data=df, palette='coolwarm')
 plt.title('Scatter Plot of BMI vs. Age colored by Diabetes Status')
